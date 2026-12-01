@@ -60,7 +60,7 @@ def read_posts(root):
     posts = []
     seen = set()
     # Commented-out entries and unlisted drafts are intentionally excluded.
-    for link in index.select(".post-entry a.read-more[href]"):
+    for link in index.select(".post-entry h3 a[href]"):
         route = urlsplit(link["href"]).path
         if not re.fullmatch(r"/blog/[^/]+/", route):
             raise ValueError(f"Expected a blog post directory URL: {route}")

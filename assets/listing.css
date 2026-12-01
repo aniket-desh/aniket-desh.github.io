@@ -131,14 +131,67 @@ a:hover {
     font-style: normal;
 }
 
-.post-entry a.read-more {
-    text-decoration: none;
-    color: gray;
-    font-style: italic;
+/* /blog/ entries: hero thumbnail on the left, linked title and blurb on the right. */
+.post-card {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    margin-bottom: 34px;
 }
 
-.post-entry a.read-more:hover {
-    color: #434c5e;
+.post-thumb {
+    flex: 0 0 200px;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #eee;
+}
+
+.post-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.post-card h3 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.post-card h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.post-card h3 a:hover,
+.post-card:has(.post-thumb:hover) h3 a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.post-card p {
+    color: #555;
+}
+
+@media screen and (max-width: 520px) {
+    .post-card {
+        gap: 14px;
+    }
+
+    .post-thumb {
+        flex-basis: 112px;
+    }
+
+    .post-card h3 {
+        font-size: 17px;
+    }
 }
 
 .post-entry.hidden {
@@ -274,17 +327,17 @@ html[data-theme="dark"] ::selection {
 
 html[data-theme="dark"] a,
 html[data-theme="dark"] .bio__header .home-otimes,
-html[data-theme="dark"] .post-entry a.read-more:hover,
 html[data-theme="dark"] .log-entry a:hover {
     color: var(--reading-link);
 }
 
 html[data-theme="dark"] .bio__header a:not(.home-otimes),
+html[data-theme="dark"] .post-card h3 a,
 html[data-theme="dark"] .log-entry a {
     color: var(--reading-ink);
 }
 
-html[data-theme="dark"] .post-entry a.read-more,
+html[data-theme="dark"] .post-card p,
 html[data-theme="dark"] .log-entry time {
     color: var(--reading-secondary);
 }
@@ -303,4 +356,8 @@ html[data-theme="dark"] .tag-btn.active {
     background: var(--reading-ink);
     border-color: var(--reading-ink);
     color: var(--reading-paper);
+}
+
+html[data-theme="dark"] .post-thumb {
+    background: var(--reading-hover);
 }
