@@ -49,12 +49,6 @@ body {
     }
 }
 
-.reference-mark {
-    font-size: 0.75em;
-    font-weight: 700;
-    text-decoration: none;
-}
-
 @media screen and (min-width: 1420px) {
     .toc-sidebar {
         display: block;

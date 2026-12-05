@@ -91,7 +91,7 @@
                         =
                         -\log_2 q(x_{1:T}).
                     \]
-                    Surprise, predictive loss, and description length are the same bill written in different units. Arithmetic coding can turn the model's probabilities into a bitstream approaching this length, while the lengths of any uniquely decodable code induce a corresponding probability distribution.<sup><a class="reference-mark" href="#ref-1">1</a></sup>
+                    Surprise, predictive loss, and description length are the same bill written in different units. Arithmetic coding can turn the model's probabilities into a bitstream approaching this length, while the lengths of any uniquely decodable code induce a corresponding probability distribution <span class="citation">[<a class="reference-mark" href="#ref-1">1</a>]</span>.
                 </p>
 
                 <p>
@@ -103,7 +103,7 @@
                         +
                         L(\text{data}\mid\text{predictor}).
                     \]
-                    Memorization moves information between these terms. A regularity produces genuine compression when its cost is paid once and the resulting savings recur across data that were not used to specify it.<sup><a class="reference-mark" href="#ref-2">2</a>, <a class="reference-mark" href="#ref-12">12</a></sup>
+                    Memorization moves information between these terms. A regularity produces genuine compression when its cost is paid once and the resulting savings recur across data that were not used to specify it <span class="citation">[<a class="reference-mark" href="#ref-2">2</a>, <a class="reference-mark" href="#ref-12">12</a>]</span>.
                 </p>
 
                 <p>
@@ -182,18 +182,18 @@
                 <p class="section-title" id="section-3">III. Geometry Is Not Generalization</p>
 
                 <p>
-                    Circular weekday and month features already appear in trained language models. Engels, Michaud, and collaborators recovered them with SAE clustering in GPT-2 and Mistral 7B, found analogous hidden-state circles in Llama 3 8B, and showed with interventions that circular subspaces affect calendar arithmetic in Mistral and Llama.<sup><a class="reference-mark" href="#ref-3">3</a></sup> Goodfire later traced corresponding activation and behavior manifolds in Llama 3.1 8B, and found an addition mechanism shared across ordinary arithmetic and cyclic concepts.<sup><a class="reference-mark" href="#ref-4">4</a></sup> These results establish an important possibility: a nonlinear feature can be a computational object inside a trained model.
+                    Circular weekday and month features already appear in trained language models. Engels, Michaud, and collaborators recovered them with SAE clustering in GPT-2 and Mistral 7B, found analogous hidden-state circles in Llama 3 8B, and showed with interventions that circular subspaces affect calendar arithmetic in Mistral and Llama <span class="citation">[<a class="reference-mark" href="#ref-3">3</a>]</span>. Goodfire later traced corresponding activation and behavior manifolds in Llama 3.1 8B, and found an addition mechanism shared across ordinary arithmetic and cyclic concepts <span class="citation">[<a class="reference-mark" href="#ref-4">4</a>]</span>. These results establish an important possibility: a nonlinear feature can be a computational object inside a trained model.
                 </p>
 
                 <figure class="experiment-figure">
                     <img src="/blog/vi/assets/engels-calendar-geometry.png" alt="Circular activation geometries for weekdays and twentieth-century years in GPT-2 small.">
                     <figcaption>
-                        Weekday and twentieth-century-year manifolds in layer 7 of GPT-2 small, regenerated from two million Pile tokens using the SAE feature clusters reported by Engels et al.<sup><a class="reference-mark" href="#ref-3">3</a></sup> Color marks the token that elicited each reconstruction; pale points are other tokens that activate the same cluster.
+                        Weekday and twentieth-century-year manifolds in layer 7 of GPT-2 small, regenerated from two million Pile tokens using the SAE feature clusters reported by Engels et al. <span class="citation">[<a class="reference-mark" href="#ref-3">3</a>]</span>. Color marks the token that elicited each reconstruction; pale points are other tokens that activate the same cluster.
                     </figcaption>
                 </figure>
 
                 <p>
-                    A circle by itself does not tell us when, or whether, the model learned to generalize. Cyclic geometry can be the passive consequence of cyclic statistics. If the normalized co-occurrence statistics for two states depend mostly on their separation, the resulting matrix is approximately circulant. Circulant matrices have a Fourier eigenbasis, and low-frequency sine and cosine pairs can already trace a circle. Recent work derives this mechanism for calendar concepts and finds the resulting geometry across embedding models and language models.<sup><a class="reference-mark" href="#ref-5">5</a></sup> The shape may therefore record a symmetry in the data before it supports any reusable computation.
+                    A circle by itself does not tell us when, or whether, the model learned to generalize. Cyclic geometry can be the passive consequence of cyclic statistics. If the normalized co-occurrence statistics for two states depend mostly on their separation, the resulting matrix is approximately circulant. Circulant matrices have a Fourier eigenbasis, and low-frequency sine and cosine pairs can already trace a circle. Recent work derives this mechanism for calendar concepts and finds the resulting geometry across embedding models and language models <span class="citation">[<a class="reference-mark" href="#ref-5">5</a>]</span>. The shape may therefore record a symmetry in the data before it supports any reusable computation.
                 </p>
 
                 <p>
@@ -201,17 +201,17 @@
                 </p>
 
                 <p>
-                    This separation also changes what it means for a concept to be learned. Park and collaborators assigned familiar words to nodes of rings, grids, and other graphs, then supplied a fixed language model with increasingly long traces from those graphs. As context length increased, the graph-alignment energy reached its minimum shortly before rule-following accuracy rose. When a new ordering of weekdays conflicted with the calendar learned during pretraining, both rings remained present in different subspaces.<sup><a class="reference-mark" href="#ref-6">6</a></sup> A concept can acquire a new relational role without erasing everything it previously meant. The relevant object is often a context-conditioned subspace, not a single permanent embedding.
+                    This separation also changes what it means for a concept to be learned. Park and collaborators assigned familiar words to nodes of rings, grids, and other graphs, then supplied a fixed language model with increasingly long traces from those graphs. As context length increased, the graph-alignment energy reached its minimum shortly before rule-following accuracy rose. When a new ordering of weekdays conflicted with the calendar learned during pretraining, both rings remained present in different subspaces <span class="citation">[<a class="reference-mark" href="#ref-6">6</a>]</span>. A concept can acquire a new relational role without erasing everything it previously meant. The relevant object is often a context-conditioned subspace, not a single permanent embedding.
                 </p>
 
                 <p>
-                    Grokking supplies the training-time analogue. Small transformers trained on modular addition often memorize their observed table long before they generalize to its missing entries. Nanda and collaborators reverse-engineered a Fourier algorithm that gradually forms underneath this apparently sudden behavioral transition, followed by the later removal of memorizing components.<sup><a class="reference-mark" href="#ref-7">7</a></sup> The general lesson is more useful than the circle: a model can improve because the computation supporting its answers has changed, even after its training error has reached zero.
+                    Grokking supplies the training-time analogue. Small transformers trained on modular addition often memorize their observed table long before they generalize to its missing entries. Nanda and collaborators reverse-engineered a Fourier algorithm that gradually forms underneath this apparently sudden behavioral transition, followed by the later removal of memorizing components <span class="citation">[<a class="reference-mark" href="#ref-7">7</a>]</span>. The general lesson is more useful than the circle: a model can improve because the computation supporting its answers has changed, even after its training error has reached zero.
                 </p>
 
                 <p class="section-title" id="section-4">IV. What a Rule Looks Like</p>
 
                 <p>
-                    What would license the stronger claim that a representation has become a rule? Monday through Sunday occupying nearby points is not enough. Different surface forms and contexts must first become interchangeable as evidence about the same state. The states must then become positions on a structure over which one operation acts, including on examples that did not determine it. In the language of two-part codes, a lookup scheme pays separately for local answers, while a state variable and one transferable operation pay a fixed cost that can be reused.<sup><a class="reference-mark" href="#ref-2">2</a></sup>
+                    What would license the stronger claim that a representation has become a rule? Monday through Sunday occupying nearby points is not enough. Different surface forms and contexts must first become interchangeable as evidence about the same state. The states must then become positions on a structure over which one operation acts, including on examples that did not determine it. In the language of two-part codes, a lookup scheme pays separately for local answers, while a state variable and one transferable operation pay a fixed cost that can be reused <span class="citation">[<a class="reference-mark" href="#ref-2">2</a>]</span>.
                 </p>
 
                 <p>
@@ -225,12 +225,12 @@
                 <figure class="experiment-figure experiment-figure--movie">
                     <img src="/blog/vi/assets/pythia-weekday-formation.gif" alt="Weekday activation scatter plots at eight measured Pythia 410M pretraining checkpoints.">
                     <figcaption>
-                        Weekday activations in layer 8 of Pythia 410M across eight pretraining checkpoints.<sup><a class="reference-mark" href="#ref-10">10</a></sup> Each day is measured in four prompt contexts. A phase decoder fitted to the seven day centroids at the final checkpoint defines the displayed plane and is applied unchanged to every measured context at every earlier checkpoint. Every frame is a saved checkpoint; no positions between checkpoints are synthesized.
+                        Weekday activations in layer 8 of Pythia 410M across eight pretraining checkpoints <span class="citation">[<a class="reference-mark" href="#ref-10">10</a>]</span>. Each day is measured in four prompt contexts. A phase decoder fitted to the seven day centroids at the final checkpoint defines the displayed plane and is applied unchanged to every measured context at every earlier checkpoint. Every frame is a saved checkpoint; no positions between checkpoints are synthesized.
                     </figcaption>
                 </figure>
 
                 <p>
-                    From far away, language-model training can still look smooth. Mean loss averages over an enormous number of predictions, so many local reorganizations can disappear into one clean scaling curve. Michaud's quanta picture asks whether that smoothness is built from smaller changes in which mechanisms and pieces of knowledge the model has acquired.<sup><a class="reference-mark" href="#ref-11">11</a></sup> Following geometry through training adds a more precise question: when a capability appears, did a new relational variable form, did an existing one become usable, or did the model merely learn to read out structure that was already there?
+                    From far away, language-model training can still look smooth. Mean loss averages over an enormous number of predictions, so many local reorganizations can disappear into one clean scaling curve. Michaud's quanta picture asks whether that smoothness is built from smaller changes in which mechanisms and pieces of knowledge the model has acquired <span class="citation">[<a class="reference-mark" href="#ref-11">11</a>]</span>. Following geometry through training adds a more precise question: when a capability appears, did a new relational variable form, did an existing one become usable, or did the model merely learn to read out structure that was already there?
                 </p>
 
                 <p class="section-title" id="section-5">V. Measuring Reuse</p>
@@ -369,7 +369,7 @@
                 <hr class="footnotes-sep">
                 <section class="footnotes">
                     <ol>
-                        <li data-fn="animal-intelligence">Animals give us partial descriptions, though no agreed biological scalar. Comparative test batteries look for shared variation across learning, memory, and reasoning, but evidence for a unitary non-human \(g\) remains weak.<sup><a class="reference-mark" href="#ref-8">8</a></sup> At the mechanistic level, Cantlon and Piantadosi propose that human cognition reflects expanded information-processing capacity shared across memory, attention, and learning.<sup><a class="reference-mark" href="#ref-9">9</a></sup> These are constraints on what might be increasing, not yet a settled meter of intelligence.</li>
+                        <li data-fn="animal-intelligence">Animals give us partial descriptions, though no agreed biological scalar. Comparative test batteries look for shared variation across learning, memory, and reasoning, but evidence for a unitary non-human \(g\) remains weak <span class="citation">[<a class="reference-mark" href="#ref-8">8</a>]</span>. At the mechanistic level, Cantlon and Piantadosi propose that human cognition reflects expanded information-processing capacity shared across memory, attention, and learning <span class="citation">[<a class="reference-mark" href="#ref-9">9</a>]</span>. These are constraints on what might be increasing, not yet a settled meter of intelligence.</li>
                         <li data-fn="rank">Effective rank is still useful for measuring cleanup and redundancy, but it is not an order parameter for relational structure. A representation can lose rank without becoming equivariant, or gain redundant Fourier modes while preserving the same exact group action.</li>
                     </ol>
                 </section>

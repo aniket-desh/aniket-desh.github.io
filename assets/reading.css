@@ -138,12 +138,6 @@ html[data-theme="dark"] .theme-toggle .theme-sun {
     margin-top: 0 !important;
 }
 
-@media (max-width: 767px) {
-    .reading-page .footnote-tooltip {
-        display: none;
-    }
-}
-
 @media (max-width: 640px) {
     .reading-page .container {
         width: min(100% - 32px, 620px);

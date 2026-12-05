@@ -76,7 +76,6 @@ html[data-theme="dark"] body.reading-page .back-arrow:hover {
 }
 
 html[data-theme="dark"] body.reading-page :is(
-    .footnote-tooltip,
     .thm,
     .def,
     .lem,

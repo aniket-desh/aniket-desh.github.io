@@ -20,7 +20,11 @@ A post's `<head>` loads its stylesheets in this order, and the order matters bec
 <link rel="stylesheet" href="/assets/reading.css">
 ```
 
-`<script src="/assets/post.js"></script>` goes at the end of `<body>`, after the post's own scripts. Footnotes are either keyed (`<sup data-fn="key"></sup>` with `<li data-fn="key">`) or numbered (`<sup>3</sup>` for the third list item); the script picks the mode from the list. `data-toc-offset` and `data-toc-default="first"` on `.toc-sidebar` adjust when a section counts as reached.
+`<script src="/assets/post.js"></script>` goes at the end of `<body>`, after the post's own scripts. It handles three things:
+
+- **Footnotes** are either keyed (`<sup data-fn="key"></sup>` with `<li data-fn="key">`) or numbered (`<sup>3</sup>` for the third list item); the script picks the mode from the list. Each note shows in the list at the end of the post, and also in the right margin beside its marker once the window is at least 1200px wide.
+- **Citations** are written on the line, before the punctuation, as `<span class="citation">[<a class="reference-mark" href="#ref-3">3</a>]</span>`, with a matching `<li id="ref-3">` in `ol.references`. Hovering or focusing a citation shows the entries it points to in a card.
+- **Table of contents:** `data-toc-offset` and `data-toc-default="first"` on `.toc-sidebar` adjust when a section counts as reached.
 
 ## Math
 
